@@ -1,9 +1,9 @@
 [project]
 name = "auto-pytester"
-version = "0.1.1"
+version = "0.1.3"
 description = "Auto generate pytest cases from docstring examples"
 readme = "README.md"
-authors = [{name = "Your Name", email = "you@example.com"}]
+authors = [{name = "Your Name", email = "1533003914@qq.com"}]
 license = {text = "MIT"}
 requires-python = ">=3.8"
 dependencies = ["jinja2>=3.0", "PyYAML>=6.0"]
@@ -16,7 +16,7 @@ Homepage = "https://github.com/yourname/auto-pytester"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["src*", "tests*","auto_pytester*","unit*"]
+include = ["src*", "tests*", "auto_pytester*"]
 
 [build-system]
 requires = ["setuptools>=64", "wheel"]

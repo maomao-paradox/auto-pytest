@@ -1,7 +1,7 @@
 import argparse
 from pathlib import Path
-from .scanner import scan_project
-from .generator import render_tests
+from .src.scanner import scan_project
+from .src.generator import render_tests
 
 
 def main():
@@ -9,7 +9,11 @@ def main():
         prog="auto-pytest",
         description="Auto generate pytest cases from docstring YAML examples",
     )
-    parser.add_argument("project_dir", type=Path, help="Root of the Python project")
+    parser.add_argument(
+        "project_dir", 
+        type=Path, 
+        help="Root of the Python project"
+    )
     parser.add_argument(
         "-o",
         "--output-dir",
@@ -18,15 +22,30 @@ def main():
         help="Output dir for tests (default: tests-auto)",
     )
     parser.add_argument(
-        "--include", action="append", default=[], help="Glob to include (repeatable)"
+        "-i",
+        "--include", 
+        action="append",
+        default=[], 
+        help="Glob to include (repeatable)"
     )
     parser.add_argument(
-        "--exclude", action="append", default=[], help="Glob to exclude (repeatable)"
+        "-e",
+        "--exclude", 
+        action="append", 
+        default=[], 
+        help="Glob to exclude (repeatable)"
     )
     parser.add_argument(
-        "--in-place", action="store_true", help="Generate test_xxx.py next to sources"
+        "-I",
+        "--inplace",
+        action="store_true", 
+        help="Generate test_xxx.py next to sources"
     )
-    parser.add_argument("-v", "--verbose", action="store_true")
+    parser.add_argument(
+        "-v", "--verbose", 
+        action="store_true", 
+        help="Show verbose output"
+    )
     args = parser.parse_args()
 
     includes = args.include or ["src/**", "apps/**", "libs/**","**/*.py"]
@@ -48,10 +67,11 @@ def main():
         return
     
     # print(meta_list)
+    output_dir = args.output_dir or (root / "tests-auto")
 
-    render_tests(meta_list, root, in_place=args.in_place)
+    render_tests(meta_list, output_dir)
     if args.verbose:
-        print(f"[INFO] Generated {len(meta_list)} test files.")
+        print(f"[INFO] Generated {len(meta_list)} test cases in {output_dir}")
 
 
 if __name__ == "__main__":

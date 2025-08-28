@@ -1,6 +1,6 @@
 import otpauth
 
-totp = otpauth.HOTP(b"328421@pypi.org")
+totp = otpauth.HOTP(b"")
 
 # generate a code for now
 code: int = totp.generate(4)
