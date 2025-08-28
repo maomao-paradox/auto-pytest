@@ -1,0 +1,8 @@
+iniconfig==2.1.0
+packaging==25.0
+pluggy==1.6.0
+pygments==2.19.2
+pytest==8.4.1
+pytest_assume==2.4.3
+allure_python_commons==2.13.5
+allure-pytest==2.13.5
